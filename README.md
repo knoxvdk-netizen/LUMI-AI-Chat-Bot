@@ -94,3 +94,5 @@ transformer) is exactly the same.
 
 ## License
 MIT. See [LICENSE](LICENSE).
+
+Made by [Knox](https://github.com/knoxvdk-netizen).
