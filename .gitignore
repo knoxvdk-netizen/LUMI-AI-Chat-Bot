@@ -1,0 +1,17 @@
+# models: only the default model is included
+*.pt
+*.pt.sha256
+!lumi.pt
+!lumi.pt.sha256
+
+# plain-text training data (large, and often under another license)
+corpus/
+
+# logs and Python clutter
+*_log.txt
+*_err.txt
+__pycache__/
+*.pyc
+
+# Dutch version (kept locally, not in the repo)
+nl_backup/
