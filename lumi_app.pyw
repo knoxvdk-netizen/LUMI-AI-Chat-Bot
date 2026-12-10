@@ -172,17 +172,10 @@ def round_rect(cv, x1, y1, x2, y2, r, **kw):
 
 
 def make_logo(size):
-    """Lumi's logo: a softly glowing ball (smooth, not pixel art)."""
-    from PIL import Image, ImageDraw, ImageFilter, ImageTk
-    s = size * 4  # draw big and scale down = smooth edges
-    img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
-    glow = Image.new("RGBA", (s, s), (0, 0, 0, 0))
-    ImageDraw.Draw(glow).ellipse((s * .1, s * .1, s * .9, s * .9), fill=(245, 197, 66, 150))
-    img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(s * .08)))
-    d = ImageDraw.Draw(img)
-    d.ellipse((s * .24, s * .24, s * .76, s * .76), fill=(245, 197, 66, 255))
-    d.ellipse((s * .34, s * .31, s * .48, s * .45), fill=(255, 243, 210, 255))
-    return ImageTk.PhotoImage(img.resize((size, size), Image.LANCZOS))
+    """Lumi's logo: the bulb-U from logo.py (flat, not pixel art)."""
+    from PIL import ImageTk
+    from logo import draw_icon
+    return ImageTk.PhotoImage(draw_icon(size))
 
 
 def ico(name, color=MUTED, scale=2):

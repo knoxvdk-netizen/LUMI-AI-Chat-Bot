@@ -1,2 +1,4 @@
 *.pt binary
 *.sha256 -text
+*.png binary
+*.ico binary
