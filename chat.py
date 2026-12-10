@@ -78,7 +78,10 @@ class Lumi:
         cfg = ckpt["config"]
         if not (0 < cfg["layers"] <= 48 and 0 < cfg["dim"] <= 4096 and 0 < cfg["block_size"] <= 8192):
             raise ModelError("Unexpected model settings.")
-        self.user_tag, self.bot_tag = data.USER_TAG, data.BOT_TAG
+        # models made before the English version (like the experimental free model) are Dutch
+        # and were trained with "Jij: " (Dutch for "You: ")
+        self.user_tag = ckpt.get("user_tag") or (data.USER_TAG if ckpt.get("lang") == "en" else "Jij: ")
+        self.bot_tag = data.BOT_TAG
         self.tok = Tokenizer(ckpt["chars"])
         self.model = MiniGPT(**cfg).to(device).eval()
         self.model.load_state_dict(ckpt["model"])

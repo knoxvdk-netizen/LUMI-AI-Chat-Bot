@@ -70,11 +70,26 @@ and gives the model the start of its answer ("Good job!" or "Sorry, that's not i
      `python train.py --init lumi.pt --batch 32 --iters 3000 --lr 3e-4 --convs 120000 --out my_ai.pt`
 3. Test: `python test_lumi.py my_ai.pt`, then copy it to `lumi.pt` (together with the `.sha256` file).
 
-## Experiment: learning free language
-`train.py --corpus my_text.txt --mix 0.5` mixes plain text (for example Wikipedia)
-into the training. With a 32-million-parameter model and ~3 hours of training, Lumi
-learned what the language *sounds* like, but not what it was talking about, and its
-math got worse. That's why it isn't part of this repo, but you're welcome to try.
+## Experiment: free-talking Lumi (Dutch, download)
+Besides the normal Lumi there is an **experimental model that talks freely**. It was trained
+on the same conversations *plus* a part of the Dutch Wikipedia, so it speaks **Dutch**.
+
+| | `lumi.pt` (normal) | `lumi-free-nl.pt` (experiment) |
+|---|---|---|
+| Language | English | Dutch |
+| Size | 14.4M parameters | 31.8M parameters |
+| Talks about anything | no, only what it learned | yes, but often nonsense |
+| Math | 150/150 | 112/150 |
+
+It learned what Dutch *sounds* like, but not what it is talking about
+("De katten is een katten in de Franse stad Manilla…"). That's the honest result of
+training a small model on one laptop: free talking needs far more parameters and text.
+
+**Try it:** download `lumi-free-nl.pt` and `lumi-free-nl.pt.sha256` from
+[Releases](https://github.com/knoxvdk-netizen/LUMI-AI/releases), put them next to `chat.py` and run
+`python chat.py --model lumi-free-nl.pt`. It's 121 MB, too big to keep in the repo itself.
+
+To train one yourself: `train.py --corpus my_text.txt --mix 0.5` mixes plain text into the training.
 
 ## Security
 | Risk | What Lumi does |
