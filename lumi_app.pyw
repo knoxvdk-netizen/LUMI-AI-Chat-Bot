@@ -172,7 +172,14 @@ def round_rect(cv, x1, y1, x2, y2, r, **kw):
 
 
 def make_logo(size):
-    """Lumi's logo: the bulb-U from logo.py (flat, not pixel art)."""
+    """Lumi's logo: the bulb-U from logo.py (less detail at small sizes)."""
+    from PIL import ImageTk
+    from logo import draw_mark
+    return ImageTk.PhotoImage(draw_mark(size))
+
+
+def tile_icon(size):
+    """The window/taskbar icon: the bulb-U on its dark tile."""
     from PIL import ImageTk
     from logo import draw_icon
     return ImageTk.PhotoImage(draw_icon(size))
@@ -493,7 +500,7 @@ class LumiApp:
             self.logo_small = make_logo(22)
             self.logo_big = make_logo(96)
             self.logo_avatar = make_logo(28)
-            root.iconphoto(True, make_logo(64))
+            root.iconphoto(True, *[tile_icon(n) for n in (16, 32, 64)])
         except Exception:
             self.logo_small = self.logo_big = self.logo_avatar = None
         dark_titlebar(root)

@@ -1,4 +1,9 @@
-<p align="center"><img src="assets/logo.png" alt="Lumi" width="360"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo-light.svg" alt="Lumi" width="360">
+  </picture>
+</p>
 
 # Lumi — a mini-AI, trained from scratch
 
@@ -42,7 +47,7 @@ An NVIDIA GPU is nice, but Lumi also works on the CPU.
 | `files.py` | Examines uploaded files safely with plain code |
 | `lumi_app.pyw` | The desktop app (Tkinter): chats, search, files, pixel-art icons |
 | `pixelart.py` | The pixel-art icons, drawn as small grids |
-| `logo.py` | Draws the logo: the U of LUMI is the base of a light bulb (`assets/`) |
+| `logo.py` | Draws the logo: the U of LUMI is the screw base of a light bulb (writes `assets/`) |
 | `test_lumi.py` | Test set: math, names, topics, safety, riddles, files |
 
 **Tools.** The model is too small to know the time or really read files. So it writes

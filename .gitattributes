@@ -2,3 +2,4 @@
 *.sha256 -text
 *.png binary
 *.ico binary
+*.svg text eol=lf
