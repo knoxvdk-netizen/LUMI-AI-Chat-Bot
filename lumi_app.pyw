@@ -178,6 +178,13 @@ def make_logo(size):
     return ImageTk.PhotoImage(draw_mark(size))
 
 
+def make_wordmark(height):
+    """The full LUMI logo (for the start screen), light letters for the dark app."""
+    from PIL import ImageTk
+    from logo import draw_wordmark, INK_DARK
+    return ImageTk.PhotoImage(draw_wordmark(height, INK_DARK))
+
+
 def tile_icon(size):
     """The window/taskbar icon: the bulb-U on its dark tile."""
     from PIL import ImageTk
@@ -498,7 +505,7 @@ class LumiApp:
         root.configure(bg=BG)
         try:
             self.logo_small = make_logo(22)
-            self.logo_big = make_logo(96)
+            self.logo_big = make_wordmark(120)
             self.logo_avatar = make_logo(28)
             root.iconphoto(True, *[tile_icon(n) for n in (16, 32, 64)])
         except Exception:
@@ -658,7 +665,7 @@ class LumiApp:
         box = tk.Frame(self.chat.inner, bg=BG)
         box.pack(fill="x", pady=(70, 10))
         tk.Label(box, image=self.logo_big, bg=BG).pack()
-        tk.Label(box, text=T("hero"), font=FONT_HERO, bg=BG, fg=TEXT).pack(pady=(10, 4))
+        tk.Label(box, text=T("hero"), font=FONT_HERO, bg=BG, fg=TEXT).pack(pady=(24, 4))
         tk.Label(box, text=T("hero_sub"),
                  font=FONT, bg=BG, fg=MUTED).pack()
         chips = tk.Frame(box, bg=BG)
