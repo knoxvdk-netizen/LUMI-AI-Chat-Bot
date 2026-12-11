@@ -48,6 +48,7 @@ An NVIDIA GPU is nice, but Lumi also works on the CPU.
 | `lumi_app.pyw` | The desktop app (Tkinter): chats, search, files, pixel-art icons |
 | `pixelart.py` | The pixel-art icons, drawn as small grids |
 | `logo.py` | Draws the logo: the U of LUMI is the screw base of a light bulb (writes `assets/`) |
+| `corpus.py` | Turns a Wikipedia file into plain reading text for the free-talking experiment |
 | `test_lumi.py` | Test set: math, names, topics, safety, riddles, files |
 
 **Tools.** The model is too small to know the time or really read files. So it writes
@@ -70,26 +71,33 @@ and gives the model the start of its answer ("Good job!" or "Sorry, that's not i
      `python train.py --init lumi.pt --batch 32 --iters 3000 --lr 3e-4 --convs 120000 --out my_ai.pt`
 3. Test: `python test_lumi.py my_ai.pt`, then copy it to `lumi.pt` (together with the `.sha256` file).
 
-## Experiment: free-talking Lumi (Dutch, download)
-Besides the normal Lumi there is an **experimental model that talks freely**. It was trained
-on the same conversations *plus* a part of the Dutch Wikipedia, so it speaks **Dutch**.
+## Experiment: free-talking Lumi (download)
+Besides the normal Lumi there is an **experimental, bigger model**. It was trained on the
+same conversations *plus* 60 million characters of English Wikipedia (8,181 articles).
 
-| | `lumi.pt` (normal) | `lumi-free-nl.pt` (experiment) |
+| | `lumi.pt` (normal) | `lumi-free-en.pt` (experiment) |
 |---|---|---|
-| Language | English | Dutch |
+| Language | English | English |
 | Size | 14.4M parameters | 31.8M parameters |
-| Talks about anything | no, only what it learned | yes, but often nonsense |
-| Math | 150/150 | 112/150 |
+| Read Wikipedia | no | yes, 60M characters |
+| Math | 150/150 | 146/150 |
+| Other tests | all passed | almost all passed |
 
-It learned what Dutch *sounds* like, but not what it is talking about
-("De katten is een katten in de Franse stad Manilla…"). That's the honest result of
-training a small model on one laptop: free talking needs far more parameters and text.
+In a chat it behaves like the normal Lumi. When it writes on its own, it produces real-looking
+English with invented facts ("Rome was another son of Philip I…"). It learned what English
+*sounds* like, but not what it is talking about. That's the honest result of training a
+small model on one laptop: free talking needs far more parameters and text.
 
-**Try it:** download `lumi-free-nl.pt` and `lumi-free-nl.pt.sha256` from
+**Try it:** download `lumi-free-en.pt` and `lumi-free-en.pt.sha256` from
 [Releases](https://github.com/knoxvdk-netizen/LUMI-AI/releases), put them next to `chat.py` and run
-`python chat.py --model lumi-free-nl.pt`. It's 121 MB, too big to keep in the repo itself.
+`python chat.py --model lumi-free-en.pt`. It's 127 MB, too big to keep in the repo itself.
 
-To train one yourself: `train.py --corpus my_text.txt --mix 0.5` mixes plain text into the training.
+**Train one yourself:**
+1. Download a Wikipedia file (`.parquet`) from
+   [wikimedia/wikipedia](https://huggingface.co/datasets/wikimedia/wikipedia), for example `20231101.en/train-00000-of-00041.parquet` (CC BY-SA).
+2. `pip install pyarrow`, then `python corpus.py path/to/file.parquet` writes `corpus/en.txt`.
+3. `python train.py --corpus corpus/en.txt --mix 0.5 --block 512 --batch 32 --layers 10 --heads 8 --dim 512 --iters 24000 --convs 120000 --out lumi-free-en.pt`
+   (about 2¼ hours on an RTX 4050).
 
 ## Security
 | Risk | What Lumi does |
