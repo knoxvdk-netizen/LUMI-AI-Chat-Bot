@@ -110,11 +110,6 @@ small model on one laptop: free talking needs far more parameters and text.
 | Huge or weird input | Max 500 characters, Unicode normalized, body max 4 KB, rate limit |
 | Malicious files | Only known extensions, size limits, images verified, nothing is run or copied |
 
-## To be fair
-Lumi only knows what's in its training data. Big chatbots learn from trillions of
-words on thousands of GPUs; the principle (predicting the next character with a
-transformer) is exactly the same.
-
 ## License
 MIT. See [LICENSE](LICENSE).
 
