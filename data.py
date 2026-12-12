@@ -11,8 +11,7 @@ Lumi will think at "I am tired" that your name is Tired. That's why there are
 also sentences like "I am tired", "I am 12 years old", and "I am gaming".
 
 Tools: Lumi has no clock. For "what time is it", the model learns to write
-{time} (time) or {date} (date), and chat.py fills in the real value. The tool
-tags keep their Dutch names, so the Dutch and English Lumi share the same tools.
+{time} (time) or {date} (date), and chat.py fills in the real value.
 """
 import json
 import os
@@ -77,9 +76,9 @@ INTENTS = {
          "what can you actually do", "tell me what you can do", "what kind of things can you do",
          "curious what you can do", "and what can you do", "help me", "commands",
          "what can i do with you", "i'm curious about your abilities"],
-        ["I can do math (plus, minus, and times), compare numbers, name capitals, translate words to Dutch, spell, tell facts and jokes, give riddles, tell the time, look at files, and remember your name.",
-         "Ask me for example: what is 7 times 8, what is the capital of Spain, what is cat in Dutch, how do you spell computer, tell a fact, or what time is it.",
-         "Quite a lot for a mini-AI! Math, capitals, Dutch words, animals, planets, opposites, days and months, riddles, facts, and gamedev tips."],
+        ["I can do math (plus, minus, and times), compare numbers, name capitals, spell, tell facts and jokes, give riddles, tell the time, look at files, and remember your name.",
+         "Ask me for example: what is 7 times 8, what is the capital of Spain, what is the opposite of hot, how do you spell computer, tell a fact, or what time is it.",
+         "Quite a lot for a mini-AI! Math, capitals, animals, planets, opposites, days and months, riddles, facts, and gamedev tips."],
     ),
     "thanks": (
         ["thanks", "thank you", "thank you very much", "thanks a lot", "thx", "merci",
@@ -410,26 +409,35 @@ COLOR_Q = ["what color is a {x}", "what color is the {x}",
            "what is the color of a {x}", "what is the color of the {x}", "{x} color",
            "which color is a {x}"]
 
-# English -> Dutch: Lumi knows about 65 Dutch words
-DUTCH = {"dog": "hond", "cat": "kat", "house": "huis", "tree": "boom", "car": "auto",
-         "bike": "fiets", "water": "water", "bread": "brood", "apple": "appel", "book": "boek",
-         "school": "school", "friend": "vriend", "red": "rood", "blue": "blauw", "green": "groen",
-         "yellow": "geel", "black": "zwart", "white": "wit", "big": "groot", "small": "klein",
-         "fast": "snel", "slow": "langzaam", "happy": "blij", "sad": "verdrietig", "sun": "zon",
-         "moon": "maan", "star": "ster", "fish": "vis", "bird": "vogel", "horse": "paard",
-         "cow": "koe", "milk": "melk", "cheese": "kaas", "food": "eten", "game": "spel",
-         "to play": "spelen", "to walk": "lopen", "to run": "rennen", "to sleep": "slapen",
-         "to swim": "zwemmen", "hello": "hallo", "thank you": "dank je", "good morning": "goedemorgen",
-         "key": "sleutel", "table": "tafel", "chair": "stoel", "window": "raam", "door": "deur",
-         "head": "hoofd", "hand": "hand", "foot": "voet", "love": "liefde", "sword": "zwaard",
-         "shield": "schild", "dragon": "draak", "castle": "kasteel", "computer": "computer",
-         "keyboard": "toetsenbord", "mouse": "muis", "screen": "scherm", "today": "vandaag",
-         "tomorrow": "morgen", "yesterday": "gisteren", "week": "week", "year": "jaar"}
+# Translating: Lumi only speaks English, so it learns to say it can't translate
+TRANS_WORDS = [
+    "dog", "cat", "house", "tree", "car", "bike", "water", "bread", "apple", "book", "school",
+    "friend", "red", "blue", "green", "yellow", "black", "white", "big", "small", "fast",
+    "slow", "happy", "sad", "sun", "moon", "star", "fish", "bird", "horse", "cow", "milk",
+    "cheese", "food", "game", "to play", "to walk", "to run", "to sleep", "to swim", "hello",
+    "thank you", "good morning", "key", "table", "chair", "window", "door", "head", "hand",
+    "foot", "love", "sword", "shield", "dragon", "castle", "computer", "keyboard", "mouse",
+    "screen", "today", "tomorrow", "yesterday", "week", "year"]
 TRANS_Q = ["what is {w} in dutch", "how do you say {w} in dutch", "translate {w} to dutch",
            "{w} in dutch", "what is the dutch word for {w}", "how is {w} in dutch",
            "translate {w} into dutch"]
-TRANS_REV_Q = ["what does {d} mean", "what is {d} in english", "what does the dutch word {d} mean",
-               "translate {d} to english", "{d} in english"]
+TRANS_Q += [q.replace("dutch", lang) for q in TRANS_Q[:3] for lang in ("french", "german", "spanish")]
+TRANS_A = ["Sorry, I only speak English, so I can't translate words.",
+           "I can't translate, I only know English. A bigger AI like Claude can help with that!",
+           "I only speak English, so translating is something I can't do."]
+# Foreign words: Lumi doesn't know what they mean
+FOREIGN_WORDS = [
+    "appel", "auto", "blauw", "blij", "boek", "boom", "brood", "dank je", "deur", "draak",
+    "eten", "fiets", "geel", "gisteren", "goedemorgen", "groen", "groot", "hallo", "hond",
+    "hoofd", "huis", "jaar", "kaas", "kasteel", "kat", "klein", "koe", "langzaam", "liefde",
+    "lopen", "maan", "melk", "morgen", "muis", "paard", "raam", "rennen", "rood", "scherm",
+    "schild", "slapen", "sleutel", "snel", "spel", "spelen", "ster", "stoel", "tafel",
+    "toetsenbord", "vandaag", "verdrietig", "vis", "voet", "vogel", "vriend", "wit", "zon",
+    "zwaard", "zwart", "zwemmen"]
+FOREIGN_Q = ["what does {d} mean", "what is {d} in english", "what does the dutch word {d} mean",
+             "translate {d} to english", "{d} in english", "what is {d}"]
+FOREIGN_A = ["I don't know that word. I only speak English, so I can't translate.",
+             "That doesn't sound like English, and English is the only language I know."]
 
 OPPOSITES = {"big": "small", "hot": "cold", "fast": "slow", "light": "dark",
              "high": "low", "long": "short", "thick": "thin", "old": "young", "happy": "sad",
@@ -613,11 +621,11 @@ def turn_color():
 
 
 def turn_translate():
-    w = random.choice(list(DUTCH))
-    d = DUTCH[w]
-    if random.random() < 0.75:
-        return noisy(pick(TRANS_Q, w=w), True), f"{cap(w)} in Dutch is: {d}."
-    return noisy(pick(TRANS_REV_Q, d=d), True), f"{cap(d)} is Dutch for: {w}."
+    w = random.choice(TRANS_WORDS)
+    if random.random() < 0.5:
+        d = random.choice(FOREIGN_WORDS)
+        return noisy(pick(FOREIGN_Q, d=d), True), random.choice(FOREIGN_A)
+    return noisy(pick(TRANS_Q, w=w), True), random.choice(TRANS_A)
 
 
 def turn_opposite():
@@ -722,7 +730,6 @@ def turn_time():
 CAN_YES = {  # things Lumi CAN do, with an example
     "do math": "Yes! Ask for example: what is 7 times 8?",
     "spell": "Yes! Ask for example: how do you spell hospital?",
-    "translate": "A little! I know about 65 words in Dutch. Ask: what is dragon in Dutch?",
     "do riddles": "Yes, please! Say: give me a riddle. Or ask me one!",
     "tell jokes": "For sure! Just say: tell a joke.",
     "be funny": "I try! Say: tell a joke.",
@@ -736,6 +743,7 @@ CAN_YES = {  # things Lumi CAN do, with an example
     "count words": "Yes! Send a text file with the paperclip and ask how many words are in it.",
 }
 CAN_NO = {  # things Lumi CANNOT do, with an honest explanation
+    "translate": "No, I only speak English, so I can't translate.",
     "code": "No, I can't program on my own, I'm way too small for that. But I gladly give tips: ask how do i learn programming!",
     "program": "No, I can't program on my own, I'm way too small for that. But I gladly give tips: ask how do i learn programming!",
     "write code": "No, I can't write code, I'm way too small for that. Feel free to ask me for coding tips!",
@@ -758,8 +766,8 @@ CAN_NO = {  # things Lumi CANNOT do, with an honest explanation
     "think": "Not really like you do. I predict the next character based on patterns I learned.",
     "feel": "No, I don't have feelings. I'm a program, but I love chatting with you!",
     "learn from this chat": "No, I only learn during training. In this chat I do remember your name.",
-    "french": "No, I only speak English. I do know some Dutch words!",
-    "german": "No, I only speak English. I do know some Dutch words!",
+    "french": "No, I only speak English.",
+    "german": "No, I only speak English.",
     "write a story": "No, I'm too small for that. A bigger AI like Claude can do that!",
     "write a poem": "No, I'm too small for that. A bigger AI like Claude can do that!",
     "do my homework": "No, and that's a good thing! But I'm happy to help with math or spelling.",
@@ -1041,7 +1049,7 @@ def random_name():
 
 
 GENERATORS = [(turn_intent, 9), (turn_faq, 4), (turn_capital, 2), (turn_animal, 1),
-              (turn_legs, 1), (turn_color, 1), (turn_translate, 3), (turn_opposite, 2),
+              (turn_legs, 1), (turn_color, 1), (turn_translate, 2), (turn_opposite, 2),
               (turn_sequence, 2), (turn_spell, 4), (turn_math, 6), (turn_compare, 2),
               (turn_feeling, 3), (turn_activity, 2), (turn_age, 1), (turn_time, 1),
               (turn_unknown, 2), (turn_riddle_ask, 5), (turn_riddle_game, 4), (turn_can, 4)]

@@ -78,7 +78,7 @@ class Lumi:
         cfg = ckpt["config"]
         if not (0 < cfg["layers"] <= 48 and 0 < cfg["dim"] <= 4096 and 0 < cfg["block_size"] <= 8192):
             raise ModelError("Unexpected model settings.")
-        # models made before the English version (like the experimental free model) are Dutch
+        # models made before the English version are Dutch
         # and were trained with "Jij: " (Dutch for "You: ")
         self.user_tag = ckpt.get("user_tag") or (data.USER_TAG if ckpt.get("lang") == "en" else "Jij: ")
         self.bot_tag = data.BOT_TAG

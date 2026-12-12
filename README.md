@@ -27,7 +27,7 @@ An NVIDIA GPU is nice, but Lumi also works on the CPU.
 
 ## What Lumi can do
 - Math (plus and minus up to 50, times tables up to 12) and comparing numbers up to 100
-- Capitals, animals, colors, ~65 English → Dutch words, opposites, days and months
+- Capitals, animals, colors, opposites, days and months
 - Spell any word, even made-up ones
 - Facts, jokes, 41 riddles and a riddle game where it judges your answer
 - Remember your name within a chat (512 characters of memory through attention)
