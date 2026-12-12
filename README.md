@@ -89,7 +89,7 @@ English with invented facts ("Rome was another son of Philip I…"). It learned 
 small model on one laptop: free talking needs far more parameters and text.
 
 **Try it:** download `lumi-free-en.pt` and `lumi-free-en.pt.sha256` from
-[Releases](https://github.com/knoxvdk-netizen/LUMI-AI/releases), put them next to `chat.py` and run
+[the free-en-v1 release](https://github.com/knoxvdk-netizen/LUMI-AI/releases/tag/free-en-v1), put them next to `chat.py` and run
 `python chat.py --model lumi-free-en.pt`. It's 127 MB, too big to keep in the repo itself.
 
 **Train one yourself:**
